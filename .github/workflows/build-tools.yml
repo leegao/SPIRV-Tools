@@ -47,6 +47,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DSPIRV_BUILD_FUZZER=ON \
             -DSPIRV_SKIP_TESTS=ON \
+            -DSPIRV_WERROR=OFF \
             -DCMAKE_INSTALL_PREFIX=install
 
       - name: Build and install
