@@ -10,9 +10,18 @@ on:
 jobs:
   build-and-package:
     runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
     timeout-minutes: 60
 
     steps:
+      - name: Install base tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates curl gnupg git python3 \
+            build-essential cmake pkg-config xz-utils
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: '0'
