@@ -20,7 +20,18 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends \
             ca-certificates curl gnupg git python3 \
-            build-essential cmake pkg-config xz-utils
+            build-essential pkg-config xz-utils \
+            zlib1g-dev
+
+          # Kitware APT repo for CMake >= 3.26 (bookworm ships 3.25 which
+          # lacks the BUILD_LOCAL_INTERFACE generator expression).
+          curl -fsSL https://apt.kitware.com/keys/kitware-archive-latest.asc \
+            | gpg --dearmor -o /usr/share/keyrings/kitware.gpg
+          echo "deb [signed-by=/usr/share/keyrings/kitware.gpg] https://apt.kitware.com/ubuntu/ focal main" \
+            > /etc/apt/sources.list.d/kitware.list
+          apt-get update
+          apt-get install -y --no-install-recommends cmake
+          cmake --version
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
